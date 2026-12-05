@@ -12,14 +12,14 @@ ARG TF_VERSION=1.5.5
 FROM hashicorp/terraform:${TF_VERSION} AS terraform
 # Build the wheel
 # The python base is pinned to its multi-arch index digest; Dependabot (docker ecosystem) bumps it.
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS build
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS build
 WORKDIR /build
 RUN pip install --no-cache-dir build
 COPY pyproject.toml README.md LICENSE ./
 COPY tfroam ./tfroam
 RUN python -m build --wheel --outdir /dist
 # Release image
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS release
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS release
 # chromium: -genImage. git/openssh: Terraform modules with git sources (the official
 # Terraform image ships them too).
 RUN apt-get update \
